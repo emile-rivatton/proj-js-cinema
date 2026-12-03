@@ -1,5 +1,8 @@
+import {cle_api} from'./cle_api.js'
+
+const cleApi = cle_api;
+
 export async function recuperer_film(nom, page, annee) {
-    const cleApi = "4fca4c88";
 
     const params = new URLSearchParams({
         apikey: cleApi,
@@ -17,6 +20,7 @@ export async function recuperer_film(nom, page, annee) {
         const reponse = await fetch(url);
 
         let donnees = await reponse.json();
+        console.log(donnees);
         if (donnees.Response === "False") {
             return [];
         }

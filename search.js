@@ -2,6 +2,8 @@ import {recuperer_film} from "./get_film.js";
 
 const recherche = document.getElementById("recherche");
 const films = document.getElementById("films");
+const plus = document.getElementById("plus");
+let indice = 0
 
 async function ajouter_10_film(titre,page) {
   const res = await recuperer_film(titre, page);
@@ -31,8 +33,17 @@ async function ajouter_10_film(titre,page) {
 
 recherche.addEventListener("input",async (event)=>{
   films.replaceChildren();
-  ajouter_10_film(event.target.value,1);
-  ajouter_10_film(event.target.value,2);
+  if (event.target.value.trim() !== "") {
+    ajouter_10_film(event.target.value, 1);
+    ajouter_10_film(event.target.value, 2);
+    indice = 3
+  }
+})
+
+plus.addEventListener("click",async (event)=>{
+  ajouter_10_film(recherche.value,indice);
+  ajouter_10_film(recherche.value,indice+1);
+  indice += 2
 
 })
 
