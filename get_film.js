@@ -19,6 +19,7 @@ export async function recuperer_film(nom, annee) {
         if (donnees.Response === "False") {
             return [];
         }
+
         return donnees.Search;
 
     } catch (erreur) {
