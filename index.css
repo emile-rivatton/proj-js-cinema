@@ -1,11 +1,23 @@
+:root{
+    --rouge : #D63031;
+    --jaune : #FDCB6E;
+    --gris : #706e6e;
+}
+
+
+body{
+    background-color: #1E272C;
+}
+
 #bandeau {
     display: flex;
     justify-content: space-between;
-    background-color: #625380;
+    background-color: var(--rouge);
     padding-left: 2rem;
     padding-right: 2rem ;
     align-items: center;
     color: white;
+    border-bottom: 5px var(--jaune) solid;
 }
 
 .fond{
@@ -20,7 +32,7 @@
 
 #chercher{
     padding: 1rem;
-    background-color: #706e6e;
+    background-color: var(--gris);
     color:black;
     border-radius: 1rem;
     border: 1px solid black;

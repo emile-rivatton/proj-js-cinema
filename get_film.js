@@ -1,9 +1,10 @@
-export async function recuperer_film(nom, annee) {
+export async function recuperer_film(nom, page, annee) {
     const cleApi = "4fca4c88";
 
     const params = new URLSearchParams({
         apikey: cleApi,
         s: nom.trim(),
+        page: page,
     });
 
     if (annee) {
