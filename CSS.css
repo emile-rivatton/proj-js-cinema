@@ -1,8 +1,9 @@
 #bandeau {
     display: flex;
     justify-content: space-between;
-    background-color: black;
+    background-color: #625380;
     padding-left: 2rem;
-    padding-right: 2rem;
+    padding-right: 2rem ;
     align-items: center;
+    color: white;
 }
