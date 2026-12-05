@@ -1,9 +1,13 @@
-export async function recuperer_film(nom, annee) {
-    const cleApi = "4fca4c88";
+import {cle_api} from'./cle_api.js'
+
+const cleApi = cle_api;
+
+export async function recuperer_film(nom, page, annee) {
 
     const params = new URLSearchParams({
         apikey: cleApi,
         s: nom.trim(),
+        page: page,
     });
 
     if (annee) {
@@ -16,9 +20,11 @@ export async function recuperer_film(nom, annee) {
         const reponse = await fetch(url);
 
         let donnees = await reponse.json();
+        console.log(donnees);
         if (donnees.Response === "False") {
             return [];
         }
+
         return donnees.Search;
 
     } catch (erreur) {
