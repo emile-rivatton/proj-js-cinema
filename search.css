@@ -5,11 +5,26 @@
     padding: 1rem;
 }
 
+.movie {
+    position: relative;
+    z-index: 1;
+}
+
+.movie.info {
+    z-index: 40;
+}
+
+.conteneur p {
+    min-height: 3.4rem;
+    display: flex;
+    align-items: center;
+}
+
 .conteneur {
     display: flex;
     flex-direction: column;
     background-color: var(--noir);
-    border: solid 3px  var(--jaune);
+    border: solid 3px var(--jaune);
     border-radius: 15px;
     overflow: hidden;
     position: relative;
@@ -20,12 +35,12 @@
 .conteneur:hover {
     z-index: 20;
     transform: scale(1.05);
-    flex-direction: column;
+    box-shadow: 0 0 5px var(--jaune);
 }
 
 .conteneur.info {
     z-index: 30;
-    transform: scale(1.3);
+    transform: scale(1.15);
 }
 
 .conteneur p {
@@ -37,42 +52,61 @@
     background-color: var(--noir);
 }
 
+.resumer {
+    position: absolute;
+    top: 0;
+    left: calc(100% + 12px);
+    width: 260px;
+    max-height: 320px;
+    overflow-y: auto;
+    margin: 0;
+    padding: 12px;
+    background-color: var(--noir);
+    color: var(--blanc);
+    border: solid 3px var(--jaune);
+    border-radius: 15px;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+    visibility: hidden;
+    z-index: 50;
+}
+
 .image {
     width: 100%;
     aspect-ratio: 2 / 3;
     object-fit: cover;
     object-position: top;
     background-color: var(--noir);
-
 }
 
-
-
-#recherche{
+#recherche {
     display: block;
-    margin:0 auto;
-    background-color: var(--noir) ;
+    margin: 2rem auto 0;
+    background-color: var(--noir);
     height: 3rem;
     width: 20rem;
-    border : solid 3px var(--jaune);
+    max-width: 90%;
+    border: solid 3px var(--jaune);
     border-radius: 15px;
-    color:var(--blanc);
+    color: var(--blanc);
     text-align: center;
     font-size: 1.3rem;
-    margin-top: 2rem;
     font-family: "Comic Sans MS", cursive;
-
+    outline: none;
 }
 
-#plus{
+#recherche:focus {
+    outline: none;
+    box-shadow: 0 0 8px var(--jaune);
+}
+#plus {
     display: block;
-    margin: 0 auto;
-    color : var(--blanc);
+    margin: 2rem auto;
+    color: var(--blanc);
     background-color: var(--noir);
-    border : solid 3px var(--jaune);
+    border: solid 3px var(--jaune);
     border-radius: 15px;
     font-size: 1.3rem;
-    padding: 0.5rem;
-    margin-top: 2rem;
-    margin-bottom: 2rem;
+    padding: 0.5rem 1.2rem;
 }
