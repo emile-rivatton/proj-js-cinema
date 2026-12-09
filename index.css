@@ -46,3 +46,21 @@ body{
     padding-top: 26%;
     padding-left:70%;
 }
+
+#films {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+    padding: 1rem;
+}
+
+#plus {
+    display: block;
+    margin: 2rem auto;
+    color: var(--blanc);
+    background-color: var(--noir);
+    border: solid 3px var(--jaune);
+    border-radius: 15px;
+    font-size: 1.3rem;
+    padding: 0.5rem 1.2rem;
+}
