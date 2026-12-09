@@ -18,10 +18,24 @@ async function init() {
     const conteneur = document.getElementById('conteneur');
     const info = document.getElementById('info');
     const note = document.createElement("img");
+    const acteur = document.createElement("p")
+    const title = document.createElement("p")
+    const genre = document.createElement("p")
+    const date = document.createElement("p")
+
+    acteur.textContent ="acteur : " + res.Actors;
+    title.textContent =titre;
+    tilte.classList.add('tilte');
+    genre.textContent ="genre : " + res.Genre;
+    date.textContent ="date de sortie dvd : " + res.DVD;
+
+    console.log(res)
+
+
     note.className = "note";
     const resumer = document.createElement("p");
 
-    resumer.textContent = res.Plot ?? "";
+    resumer.textContent = "Plot : " + res.Plot ?? "";
 
     const image = document.createElement("img");
     image.classList.add("image");
@@ -41,6 +55,11 @@ async function init() {
     note.src = `./image/ratings-${etoiles}.png`;
 
     conteneur.appendChild(image);
+    info.appendChild(note);
+    info.appendChild(acteur);
+    info.appendChild(title);
+    info.appendChild(genre);
+    info.appendChild(date);
     info.appendChild(resumer);
     info.appendChild(note);
 }
