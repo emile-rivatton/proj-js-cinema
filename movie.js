@@ -24,8 +24,8 @@ async function init() {
     const date = document.createElement("p")
 
     acteur.textContent ="acteur : " + res.Actors;
-    title.textContent =titre;
-    tilte.classList.add('tilte');
+    title.textContent =titre
+    title.classList.add('title');
     genre.textContent ="genre : " + res.Genre;
     date.textContent ="date de sortie dvd : " + res.DVD;
 
@@ -55,12 +55,16 @@ async function init() {
     note.src = `./image/ratings-${etoiles}.png`;
 
     conteneur.appendChild(image);
-    info.appendChild(note);
-    info.appendChild(acteur);
     info.appendChild(title);
+    info.appendChild(document.createElement("br"));
+    info.appendChild(acteur);
+    info.appendChild(document.createElement("br"));
     info.appendChild(genre);
+    info.appendChild(document.createElement("br"));
     info.appendChild(date);
+    info.appendChild(document.createElement("br"));
     info.appendChild(resumer);
+    info.appendChild(document.createElement("br"));
     info.appendChild(note);
 }
 
