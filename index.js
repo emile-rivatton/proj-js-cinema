@@ -72,6 +72,11 @@ async function ajouter_10_film(titre, page, plot, idRecherche) {
             resumer.style.visibility = "hidden";
         });
 
+        conteneur.addEventListener("click", (event) => {
+            const params = new URLSearchParams({ titre: film.Title });
+            window.location.href = `./movie.html?${params.toString()}`;
+        })
+
         conteneur.append(texte, image);
         movie.appendChild(conteneur);
         films.appendChild(movie);
@@ -98,8 +103,8 @@ plus.addEventListener("click", async () => {
     if (terme === "") return;
 
     const idRecherche = rechercheCourante;
-    await ajouter_10_film("superman", indice, "short", idRecherche);
-    await ajouter_10_film("harry potter", indice + 1, "short", idRecherche);
+    await ajouter_10_film("Starwars", indice, "short", idRecherche);
+    await ajouter_10_film("Spider-man", indice + 1, "short", idRecherche);
     indice += 2;
 });
 
