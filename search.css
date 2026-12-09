@@ -69,6 +69,7 @@
     line-height: 1.4;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
     visibility: hidden;
+    pointer-events: none;
     z-index: 50;
 }
 

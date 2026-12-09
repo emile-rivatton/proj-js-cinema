@@ -27,7 +27,10 @@ time, mark, audio, video {
     font-family: "Comic Sans MS", cursive;
 }
 
-
+html,
+body {
+    overflow-x: clip;
+}
 body {
     line-height: 1;
 }
