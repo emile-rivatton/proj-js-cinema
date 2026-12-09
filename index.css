@@ -29,16 +29,19 @@ body{
     min-height: calc(101svh - 76px);
 
     background:
-            linear-gradient(360deg, rgba(5, 17, 12, 0.96) 20%,
-            rgba(5, 17, 12, 0.76) 52%, rgba(5, 17, 12, 0.08) 84%),
-            url("image/Risky-Reels.webp") center 60%/ cover no-repeat ;}
+            url("image/Risky-Reels.png ") center 60%/ cover no-repeat ;}
 
-#chercher{
-    padding: 1rem;
-    background-color: var(--gris);
-    color:black;
-    border-radius: 1rem;
-    border: 1px solid black;
+#txt {
+    display: flex;
+
+    justify-content: center;
+    margin: 2rem auto;
+    color: var(--blanc);
+    background-color: var(--noir);
+    border: solid 3px var(--jaune);
+    border-radius: 15px;
+    font-size: 2rem;
+    padding: 1.5rem 1.2rem;
 
 }
 

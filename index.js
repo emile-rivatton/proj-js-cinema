@@ -103,7 +103,7 @@ plus.addEventListener("click", async () => {
     if (terme === "") return;
 
     const idRecherche = rechercheCourante;
-    await ajouter_10_film("Starwars", indice, "short", idRecherche);
+    await ajouter_10_film("", indice, "short", idRecherche);
     await ajouter_10_film("Spider-man", indice + 1, "short", idRecherche);
     indice += 2;
 });
