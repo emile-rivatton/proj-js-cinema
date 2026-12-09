@@ -7,6 +7,7 @@ const plus = document.getElementById("plus");
 let indice = 1;
 let rechercheCourante = 0;
 
+
 async function ajouter_10_film(titre, page, plot, idRecherche) {
   const res = await rechercher_films(titre, page, plot);
 
@@ -72,6 +73,11 @@ async function ajouter_10_film(titre, page, plot, idRecherche) {
       conteneur.classList.remove("info");
       resumer.style.visibility = "hidden";
     });
+
+    conteneur.addEventListener("click", (event) => {
+      const params = new URLSearchParams({ titre: film.Title });
+      window.location.href = `./movie.html?${params.toString()}`;
+    })
 
     conteneur.append(texte, image);
     movie.appendChild(conteneur);
