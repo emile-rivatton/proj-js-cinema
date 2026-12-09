@@ -5,8 +5,9 @@ async function init() {
     const urlParams = new URLSearchParams(window.location.search);
 
     res = await recuperer_film(urlParams.get("titre"), "full");
+
     const conteneur = document.getElementById('conteneur');
-    console.log(res);
+    const info = document.getElementById('info');
     const resumer = document.createElement("p")
     resumer.textContent = res.Plot;
 
@@ -21,7 +22,7 @@ async function init() {
         : "./image/Not_available.jpg";
 
     conteneur.appendChild(image);
-    conteneur.appendChild(resumer);
+    info.appendChild(resumer);
 }
 
 

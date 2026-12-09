@@ -1,0 +1,38 @@
+.page {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 2rem;
+    padding: 2rem;
+}
+
+#conteneur, #info {
+    background-color: var(--noir);
+    color: var(--blanc);
+    border: solid 3px var(--jaune);
+    border-radius: 15px;
+    padding: 1.5rem;
+}
+
+#conteneur {
+    display: flex;
+    flex-direction: column;
+    width: 300px;
+    flex-shrink: 0;
+    overflow: hidden;
+    position: relative;
+}
+
+#conteneur p {
+    min-height: 3.4rem;
+    display: flex;
+    align-items: center;
+}
+
+#info {
+    flex: 1;
+    min-height: 3.4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
