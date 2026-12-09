@@ -35,7 +35,7 @@
 .conteneur:hover {
     z-index: 20;
     transform: scale(1.05);
-    box-shadow: 0 0 5px var(--jaune);
+    box-shadow: 0 0 50px var(--jaune);
 }
 
 .conteneur.info {
