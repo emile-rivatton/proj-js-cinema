@@ -1,6 +1,5 @@
 import { rechercher_films, recuperer_film } from "./get_film.js";
 
-const recherche = document.getElementById("recherche");
 const films = document.getElementById("films");
 const plus = document.getElementById("plus");
 
@@ -79,8 +78,8 @@ async function ajouter_10_film(titre, page, plot, idRecherche) {
     });
 }
 
-recherche.addEventListener("input", async (event) => {
-    const terme = event.target.value.trim();
+async function mettre_films() {
+    const terme = "superman";
     rechercheCourante += 1;
     const idRecherche = rechercheCourante;
 
@@ -92,10 +91,10 @@ recherche.addEventListener("input", async (event) => {
         await ajouter_10_film(terme, 2, "short", idRecherche);
         indice = 3;
     }
-});
+};
 
 plus.addEventListener("click", async () => {
-    const terme = recherche.value.trim();
+    const terme = "superman";
     if (terme === "") return;
 
     const idRecherche = rechercheCourante;
@@ -103,3 +102,5 @@ plus.addEventListener("click", async () => {
     await ajouter_10_film("harry potter", indice + 1, "short", idRecherche);
     indice += 2;
 });
+
+mettre_films();
