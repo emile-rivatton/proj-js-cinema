@@ -1,4 +1,4 @@
-import { recuperer_film } from './get_film.js';
+import { recuperer_film } from "./get_film.js";
 
 function convertirNoteSur5(rate) {
     if (Number.isNaN(rate)) return 1;
@@ -7,65 +7,79 @@ function convertirNoteSur5(rate) {
     return tranche + 1;
 }
 
+function formaterChamp(valeur, fallback = "Non attribué") {
+    return valeur && valeur !== "N/A" ? valeur : fallback;
+}
+
 async function init() {
     const urlParams = new URLSearchParams(window.location.search);
-    const titre = urlParams.get("titre");
+    const titre = urlParams.get("titre")?.trim();
     if (!titre) return;
 
     const res = await recuperer_film(titre, "full");
     if (!res) return;
 
-    const conteneur = document.getElementById('conteneur');
-    const info = document.getElementById('info');
-    const note = document.createElement("img");
-    const acteur = document.createElement("p")
-    const title = document.createElement("p")
-    const genre = document.createElement("p")
-    const date = document.createElement("p")
+    const conteneur = document.getElementById("conteneur");
+    const info = document.getElementById("info");
+    if (!conteneur || !info) return;
 
-    acteur.textContent ="acteur : " + res.Actors;
-    title.textContent =titre
-    title.classList.add('title');
-    genre.textContent ="genre : " + res.Genre;
-    date.textContent ="date de sortie dvd : " + res.DVD;
+    const title = document.createElement("p");
+    title.classList.add("title");
+    title.textContent = res.Title ?? titre;
 
-    console.log(res)
+    const acteur = document.createElement("p");
+    acteur.textContent = "Acteurs : " + formaterChamp(res.Actors);
 
+    const genre = document.createElement("p");
+    genre.textContent = "Genre : " + formaterChamp(res.Genre);
 
-    note.className = "note";
+    const date = document.createElement("p");
+    date.textContent = "Date de sortie DVD : " + formaterChamp(res.DVD);
+
+    const date_sortie = document.createElement("p");
+    date_sortie.textContent = "Date de sortie : " + formaterChamp(res.Released);
+
     const resumer = document.createElement("p");
-
-    resumer.textContent = "Plot : " + res.Plot ?? "";
+    resumer.textContent = "Plot : " + formaterChamp(res.Plot, "Résumé indisponible.");
 
     const image = document.createElement("img");
     image.classList.add("image");
     image.alt = res.Title ?? titre;
-    image.addEventListener("error", () => {
-        image.src = "./image/Not_available.jpg";
-    });
-    image.src = res.Poster && res.Poster !== "N/A"
-        ? res.Poster
-        : "./image/Not_available.jpg";
+    image.addEventListener(
+        "error",
+        () => {
+            image.src = "./image/Not_available.jpg";
+        },
+        { once: true }
+    );
+    image.src =
+        res.Poster && res.Poster !== "N/A"
+            ? res.Poster
+            : "./image/Not_available.jpg";
 
-    const rawScore = res.Ratings?.find(r => r.Value?.endsWith("/100"))?.Value ?? "";
+    const rawScore = res.Ratings?.find((r) => r.Value?.endsWith("/100"))?.Value ?? "";
     const rate = rawScore ? Number(rawScore.replace("/100", "").trim()) : NaN;
     const etoiles = convertirNoteSur5(rate);
 
+    const note = document.createElement("img");
+    note.className = "note";
     note.alt = `Note : ${etoiles} sur 5`;
+    note.addEventListener(
+        "error",
+        () => {
+            note.style.display = "none";
+        },
+        { once: true }
+    );
     note.src = `./image/ratings-${etoiles}.png`;
 
-    conteneur.appendChild(image);
-    info.appendChild(title);
-    info.appendChild(document.createElement("br"));
-    info.appendChild(acteur);
-    info.appendChild(document.createElement("br"));
-    info.appendChild(genre);
-    info.appendChild(document.createElement("br"));
-    info.appendChild(date);
-    info.appendChild(document.createElement("br"));
-    info.appendChild(resumer);
-    info.appendChild(document.createElement("br"));
-    info.appendChild(note);
+    conteneur.replaceChildren(image);
+
+    info.replaceChildren();
+    [title, acteur, genre, date, date_sortie, resumer, note].forEach((el) => {
+        info.appendChild(el);
+        info.appendChild(document.createElement("br"));
+    });
 }
 
 init();

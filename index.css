@@ -11,16 +11,32 @@
 body{
     background-color: #1E272C;
 }
-
 #bandeau {
     display: flex;
     justify-content: space-between;
-    background-color: var(--rouge);
-    padding-left: 2rem;
-    padding-right: 2rem ;
     align-items: center;
+    gap: 2rem;
+    background-color: var(--rouge);
+    padding: 0.75rem 2rem;
     color: white;
     border-bottom: 5px var(--jaune) solid;
+}
+
+#image {
+    display: flex;
+    align-items: center;
+}
+
+#image img {
+    height: 50px;
+    width: auto;
+    display: block;
+}
+
+#lien-recherche {
+    color: var(--blanc);
+    text-decoration: none;
+    white-space: nowrap;
 }
 
 .fond{
