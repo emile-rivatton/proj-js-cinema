@@ -1,19 +1,31 @@
-import {recuperer_film} from './get_film.js'
-let res
+import { recuperer_film } from './get_film.js';
+
+function convertirNoteSur5(rate) {
+    if (Number.isNaN(rate)) return 1;
+    const safeNote = Math.max(0, Math.min(100, rate));
+    const tranche = Math.floor(Math.min(safeNote, 99.999999) / 20);
+    return tranche + 1;
+}
 
 async function init() {
     const urlParams = new URLSearchParams(window.location.search);
+    const titre = urlParams.get("titre");
+    if (!titre) return;
 
-    res = await recuperer_film(urlParams.get("titre"), "full");
+    const res = await recuperer_film(titre, "full");
+    if (!res) return;
 
     const conteneur = document.getElementById('conteneur');
     const info = document.getElementById('info');
-    const resumer = document.createElement("p")
-    resumer.textContent = res.Plot;
+    const note = document.createElement("img");
+    note.className = "note";
+    const resumer = document.createElement("p");
+
+    resumer.textContent = res.Plot ?? "";
 
     const image = document.createElement("img");
     image.classList.add("image");
-    image.alt = res.Title;
+    image.alt = res.Title ?? titre;
     image.addEventListener("error", () => {
         image.src = "./image/Not_available.jpg";
     });
@@ -21,10 +33,16 @@ async function init() {
         ? res.Poster
         : "./image/Not_available.jpg";
 
+    const rawScore = res.Ratings?.find(r => r.Value?.endsWith("/100"))?.Value ?? "";
+    const rate = rawScore ? Number(rawScore.replace("/100", "").trim()) : NaN;
+    const etoiles = convertirNoteSur5(rate);
+
+    note.alt = `Note : ${etoiles} sur 5`;
+    note.src = `./image/ratings-${etoiles}.png`;
+
     conteneur.appendChild(image);
     info.appendChild(resumer);
+    info.appendChild(note);
 }
 
-
-
-init()
+init();
