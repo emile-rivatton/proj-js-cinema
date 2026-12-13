@@ -3,19 +3,14 @@ import { rechercher_films, recuperer_film } from "./get_film.js";
 const films = document.getElementById("films");
 const plus = document.getElementById("plus");
 
-const TERME_DEFAUT = "superman";
-let termeActuel = TERME_DEFAUT;
+const TERME_DEFAUT = ["superman", "batman", "spiderman", "marion", "dune", "inside out", "deadpool", "gladiator", "alien", "furiosa", "wicked", "moana", "beetlejuice", "joker", "venom", "mufasa", "substance", "nosferatu", "challengers", "civil war"];let indexDefaut = 0;
+let modeDefaut = true;
+let termeActuel = TERME_DEFAUT[0];
 let indice = 1;
 let rechercheCourante = 0;
 
-async function ajouter_10_film(titre, page, idRecherche, annee = "") {
-    const res = await rechercher_films(titre, page, annee);
-
-    if (idRecherche !== rechercheCourante || !Array.isArray(res) || res.length === 0) {
-        return;
-    }
-
-    res.forEach((film) => {
+function afficher_films(listeFilms, idRecherche) {
+    listeFilms.forEach((film) => {
         let timerSurvol = null;
         let estSurvole = false;
         let jetonSurvol = 0;
@@ -104,32 +99,66 @@ async function ajouter_10_film(titre, page, idRecherche, annee = "") {
     });
 }
 
-async function mettre_films(terme = TERME_DEFAUT) {
-    termeActuel = terme.trim();
+async function charger_une_page(idRecherche, annee = "2024") {
+    while (termeActuel !== "") {
+        const res = await rechercher_films(termeActuel, indice, annee);
+
+        if (idRecherche !== rechercheCourante) return false;
+
+        if (Array.isArray(res) && res.length > 0) {
+            afficher_films(res, idRecherche);
+            indice += 1;
+            return true;
+        }
+
+        if (modeDefaut && indexDefaut + 1 < TERME_DEFAUT.length) {
+            indexDefaut += 1;
+            termeActuel = TERME_DEFAUT[indexDefaut];
+            indice = 1;
+        } else {
+            if (plus) plus.disabled = true;
+            return false;
+        }
+    }
+    return false;
+}
+
+async function mettre_films(terme = "") {
     rechercheCourante += 1;
     const idRecherche = rechercheCourante;
 
     films.replaceChildren();
     indice = 1;
+    if (plus) plus.disabled = false;
 
-    if (termeActuel !== "") {
-        await ajouter_10_film(termeActuel, 1, idRecherche);
-        await ajouter_10_film(termeActuel, 2, idRecherche);
-        indice = 3;
+    const nettoyage = terme.trim();
+    if (nettoyage === "") {
+        modeDefaut = true;
+        indexDefaut = 0;
+        termeActuel = TERME_DEFAUT[0];
+    } else {
+        modeDefaut = false;
+        termeActuel = nettoyage;
     }
+
+    await charger_une_page(idRecherche);
+    await charger_une_page(idRecherche);
 }
 
 plus?.addEventListener("click", async () => {
-    if (!termeActuel || plus.disabled) return;
+    if (plus.disabled) return;
 
     const idRecherche = rechercheCourante;
     plus.disabled = true;
 
     try {
-        await ajouter_10_film(termeActuel, indice, idRecherche);
-        await ajouter_10_film(termeActuel, indice + 1, idRecherche);
-        indice += 2;
-    } finally {
+        const ok1 = await charger_une_page(idRecherche);
+        const ok2 = ok1 ? await charger_une_page(idRecherche) : false;
+
+        if (ok1 && ok2) {
+            plus.disabled = false;
+        }
+    } catch {
         plus.disabled = false;
     }
 });
